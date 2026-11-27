@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealBeacon — Black Friday 2026 Deal Finder</title>
+<meta name="description" content="35 real Black Friday 2026 deals, each checked at its store on 27 November 2026, with an honest verdict on whether it is really a deal.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <p class="kicker">Black Friday &amp; Cyber Monday · 27–30 November 2026</p>
+      <h1>Deal<span>Beacon</span></h1>
+      <p class="tagline">Every deal below was checked at its store on 27 November 2026. If the price is not real, it is not on this board.</p>
+    </div>
+    <dl class="stats" id="stats" aria-label="Board statistics"></dl>
+  </div>
+</header>
+
+<nav class="controls" aria-label="Search and filter deals">
+  <label class="search">
+    <span class="visually-hidden">Search deals</span>
+    <input id="q" type="search" placeholder="Search a product, brand or store…" autocomplete="off">
+  </label>
+  <div class="chips" id="cats" role="group" aria-label="Category"></div>
+  <label class="pick">Store
+    <select id="store">
+      <option value="">All stores</option>
+      <option>Amazon</option>
+      <option>Walmart</option>
+      <option>Best Buy</option>
+    </select>
+  </label>
+  <label class="pick">Discount
+    <select id="minoff">
+      <option value="0">Any discount</option>
+      <option value="20">20% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+  </label>
+  <label class="pick">Sort
+    <select id="sort">
+      <option value="verdict">Best verdict first</option>
+      <option value="pct">Biggest % off</option>
+      <option value="saved">Most dollars saved</option>
+      <option value="price">Lowest price</option>
+    </select>
+  </label>
+</nav>
+
+<main>
+  <p class="count" id="count" aria-live="polite"></p>
+  <section id="grid" class="grid" aria-label="Deals"></section>
+  <section id="detail" class="detail" hidden aria-label="Deal detail"></section>
+</main>
+
+<footer class="foot">
+  <h2>How this board was checked</h2>
+  <p>Each deal was read in a deals source or store listing on 27 November 2026, between 14:00 and 15:00 UTC, and its sale price, usual price, store and link were written down exactly as the source showed them. Discounts are computed from those two prices, never typed in. A deal's verdict says whether it is really a deal: <strong>NEW LOW</strong> means a source calls it the lowest price ever; <strong>STRONG DEAL</strong> means a cut of 20% or more, or $100 or more saved; <strong>FAIR DEAL</strong> means a real cut under 20%. Prices move during the sale — check the price at the store before you buy. Store links open the store's own search for the product, so you land on the product at that store.</p>
+  <p>Sources: 9to5Mac, 9to5Google, TechSpot, The Gadgeteer, AppleInsider, Engadget, interfiction.net, gimmie.ai, 2ndshift.gg, hitechreports.com, CNN Underscored and the Black Friday 2026 Vacuum Deals guide. Full citations are in SOURCES.md in this repository. DealBeacon is an independent board, not affiliated with any store named here.</p>
+  <p class="checked-line">All 35 prices checked 27 November 2026, 14:30 UTC.</p>
+</footer>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>

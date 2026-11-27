@@ -1,0 +1,257 @@
+/* DealBeacon — original design: warm paper, deep ink, one amber accent.
+   No web fonts, no images: every visual is CSS, so the first load is
+   the page, one stylesheet and the modules — nothing else to fetch. */
+
+:root {
+  --paper: #faf5ec;
+  --card: #fffdf8;
+  --ink: #1b2432;
+  --muted: #5c6675;
+  --line: #e2d9c8;
+  --amber: #e8a100;
+  --red: #c1272d;
+  --green: #1d7a4c;
+  --blue: #2f5d8a;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+/* The grid's display rule would otherwise beat the hidden attribute. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- masthead ---- */
+.masthead {
+  background: var(--ink);
+  color: #f6efe0;
+  border-bottom: 5px solid var(--amber);
+}
+.masthead-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 24px;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+}
+.kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-weight: 700;
+}
+h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+h1 span { color: var(--amber); }
+.tagline { margin: 10px 0 0; max-width: 560px; color: #cfd6de; font-size: 15px; }
+.stats {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  flex-wrap: wrap;
+}
+.stats div { min-width: 74px; }
+.stats dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9aa5b1;
+  margin: 0;
+}
+.stats dd { margin: 2px 0 0; font-size: 26px; font-weight: 800; color: #fff; }
+
+/* ---- controls ---- */
+.controls {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 20px 4px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.search { flex: 1 1 260px; }
+.search input {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 15px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+}
+.search input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  padding: 8px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.pick { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.pick select {
+  display: block;
+  margin-top: 3px;
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+/* ---- grid ---- */
+main { max-width: 1180px; margin: 0 auto; padding: 0 20px 8px; }
+.count { color: var(--muted); font-size: 14px; margin: 14px 0 12px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+}
+.card:hover { border-color: var(--amber); }
+.card-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+.verdict {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #fff;
+  white-space: nowrap;
+}
+.verdict.new-low { background: var(--green); }
+.verdict.strong { background: var(--amber); color: #231a00; }
+.verdict.fair { background: var(--blue); }
+.store {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.card h2 { margin: 0; font-size: 17px; line-height: 1.3; }
+.note { margin: 0; font-size: 13.5px; color: var(--muted); }
+.prices { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.now { font-size: 26px; font-weight: 800; }
+.was { font-size: 15px; color: var(--muted); text-decoration: line-through; }
+.off {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--red);
+}
+.save { font-size: 13px; color: var(--muted); }
+.meta { font-size: 12px; color: var(--muted); margin: 0; }
+.evidence { font-size: 13px; margin: 0; border-left: 3px solid var(--amber); padding-left: 9px; }
+.visit {
+  margin-top: auto;
+  display: inline-block;
+  text-align: center;
+  padding: 10px 12px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+.visit:hover { background: #2c3a4f; }
+
+/* ---- detail ---- */
+.detail {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin: 6px 0 18px;
+}
+.detail h2 { margin: 4px 0 6px; font-size: 24px; }
+.detail .back {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.detail dl {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 6px 14px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.detail dt { color: var(--muted); font-weight: 700; }
+.detail dd { margin: 0; }
+.also { margin: 14px 0 0; font-size: 14px; }
+.also li { margin: 3px 0; }
+
+/* ---- footer ---- */
+.foot {
+  max-width: 1180px;
+  margin: 18px auto 0;
+  padding: 20px 20px 34px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.foot h2 { font-size: 15px; color: var(--ink); margin: 0 0 8px; }
+.foot p { max-width: 860px; }
+.checked-line { font-weight: 700; color: var(--ink); }
+
+/* ---- phone ---- */
+@media (max-width: 640px) {
+  h1 { font-size: 34px; }
+  .masthead-inner { padding: 20px 16px 18px; }
+  .stats { gap: 16px; }
+  .stats dd { font-size: 21px; }
+  .controls { padding: 14px 16px 2px; }
+  main { padding: 0 16px 8px; }
+  .grid { grid-template-columns: 1fr; }
+  .detail dl { grid-template-columns: 1fr; gap: 2px; }
+  .detail dd { margin-bottom: 8px; }
+}
